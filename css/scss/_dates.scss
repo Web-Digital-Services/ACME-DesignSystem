@@ -57,7 +57,7 @@ a.event.long {
     gap: 0;
     align-items: stretch;
     min-height: 5.625rem;
-    background-color: $limestone;
+    background-color: $concrete;
     color: $orange-health;
     border-radius: $rounded-corners;
     @extend %jump-base;
@@ -107,7 +107,7 @@ a.event.long {
     &:hover,
     &:focus-visible {
         @extend %jump-hover;
-        background-color: $limestone;
+        background-color: $concrete;
         color: $midnight;
 
         > .date {
@@ -171,12 +171,14 @@ a .datebox {
     text-decoration: none;
 
     .month {
-        background-color: $midnight;
+        background-color: $orange-health;
+        color: $off-white;
+        transition: inherit;
         border-radius: $rounded-corners $rounded-corners 0 0;
     }
     .day {
-        background-color: $orange-health;
-        color: $off-white;
+        background-color: $concrete;
+        color: $orange-health;
         border-radius: 0 0 $rounded-corners $rounded-corners;
         transition: inherit;
     }
@@ -188,6 +190,13 @@ a:hover .datebox,
 a:focus-visible .datebox {
     @extend %jump-hover;
     color: $off-white;
+
+    .month {
+        background-color: $midnight;
+    }
+    .day {
+        color: $midnight;
+    }
 }
 
 a.event.long:focus-visible,
@@ -203,6 +212,8 @@ a:focus-visible .datebox {
     a.event.long > .arrow::after,
     a.datebox,
     a .datebox,
+    a.datebox .month,
+    a .datebox .month,
     a.datebox .day,
     a .datebox .day {
         transition: none;

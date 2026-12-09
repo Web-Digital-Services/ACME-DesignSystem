@@ -27312,7 +27312,7 @@ a.event.long {
   gap: 0;
   align-items: stretch;
   min-height: 5.625rem;
-  background-color: #f8f4f1;
+  background-color: #ebe6e2;
   color: #ad4200;
   border-radius: 6px;
   text-decoration: none;
@@ -27354,7 +27354,7 @@ a.event.long > .arrow::after {
   transition: 0.5s ease-out;
 }
 a.event.long:hover, a.event.long:focus-visible {
-  background-color: #f8f4f1;
+  background-color: #ebe6e2;
   color: #032044;
 }
 a.event.long:hover > .date, a.event.long:focus-visible > .date {
@@ -27410,13 +27410,15 @@ a .datebox {
 }
 a.datebox .month,
 a .datebox .month {
-  background-color: #032044;
+  background-color: #ad4200;
+  color: #f1f5f7;
+  transition: inherit;
   border-radius: 6px 6px 0 0;
 }
 a.datebox .day,
 a .datebox .day {
-  background-color: #ad4200;
-  color: #f1f5f7;
+  background-color: #ebe6e2;
+  color: #ad4200;
   border-radius: 0 0 6px 6px;
   transition: inherit;
 }
@@ -27426,6 +27428,18 @@ a.datebox:focus-visible,
 a:hover .datebox,
 a:focus-visible .datebox {
   color: #f1f5f7;
+}
+a.datebox:hover .month,
+a.datebox:focus-visible .month,
+a:hover .datebox .month,
+a:focus-visible .datebox .month {
+  background-color: #032044;
+}
+a.datebox:hover .day,
+a.datebox:focus-visible .day,
+a:hover .datebox .day,
+a:focus-visible .datebox .day {
+  color: #032044;
 }
 
 a.event.long:focus-visible,
@@ -27441,6 +27455,8 @@ a:focus-visible .datebox {
   a.event.long > .arrow::after,
   a.datebox,
   a .datebox,
+  a.datebox .month,
+  a .datebox .month,
   a.datebox .day,
   a .datebox .day {
     transition: none;
