@@ -7,173 +7,216 @@
 
 // Plain text event
 .event {
-    max-width: rem-calc(450px);
+    width: 100%;
+    max-width: 28.125rem;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
-    margin: 0 0 rem-calc(15px) 0;
+    gap: 1.25rem;
+    margin: 0 0 0.9375rem 0;
 
-    .date {
-        max-width: rem-calc(60px);
-        margin-right: rem-calc(20px);
+    > .date {
+        flex: 0 0 auto;
+        min-width: 3.75rem;
+        text-align: center;
 
         .month {
             font-weight: 800;
-            font-size: rem-calc(22px);
+            font-size: 1.375rem;
             text-transform: uppercase;
             line-height: 1;
-            text-align: center;
         }
         .day {
             font-weight: 900;
-            font-size: rem-calc(40px);
+            font-size: 2.5rem;
             line-height: 1;
-            text-align: center;
+
+            &.multi {
+                font-size: 1.375rem;
+            }
         }
     }
 
     .details {
-        padding-left: rem-calc(5px);
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-wrap: anywhere;
+
         .name {
             font-weight: 600;
+            margin-bottom: 0;
         }
         .date {
             font-weight: 300;
-            max-width: none;
         }
     }
 }
 
-a.event {
-    &.long {
-        // Long event
-        max-width: rem-calc(450px);
-        background: $clay;
-        //padding: rem-calc(10px) rem-calc(20px);
-        border-radius: $rounded-corners;
-        box-shadow: $shadow-3;
-        @extend %jump-base;
-        margin: 0 0 rem-calc(15px) 0;
-        padding-right: rem-calc(20px);
+// Long event
+a.event.long {
+    gap: 0;
+    align-items: stretch;
+    min-height: 5.625rem;
+    background-color: $limestone;
+    color: $orange-health;
+    border-radius: $rounded-corners;
+    @extend %jump-base;
+    text-decoration: none;
 
-        .date {
-            background: $orange-main;
-            color: $off-white;
-            padding: rem-calc(15px) rem-calc(25px);
-            //max-width: unset;
-            border-bottom-left-radius: $rounded-corners;
-            border-top-left-radius: $rounded-corners;
-            transition: 0.4s ease-in-out;
+    > .date {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 6.25rem;
+        box-sizing: border-box;
+        padding: 0.9375rem 0.75rem;
+        background-color: $orange-health;
+        color: $off-white;
+        border-radius: $rounded-corners 0 0 $rounded-corners;
+        transition: inherit;
+    }
 
-            //flex-grow: 1;
-        }
+    .details {
+        align-self: center;
+        padding: 0.9375rem;
+        margin: 0;
 
-        .details {
-            //padding-left: rem-calc(15px);
-            padding-right: rem-calc(15px);
-            flex-grow: 1;
-
-            .name {
-                color: $orange-main;
-                font-weight: 700;
-                margin-bottom: 0;
-                transition: 0.4s ease-in-out;
-            }
-        }
-
-        .arrow {
-            flex-grow: 2;
-        }
-        .arrow::after {
-            position: relative;
-            display: block;
-            font-family: "Font Awesome 7 Pro";
-            font-weight: 900;
-            font-size: rem-calc(40px);
-            content: "\f105";
-            margin-right: rem-calc(12px);
-            float: right;
+        .name {
+            color: inherit;
+            font-weight: 700;
+            margin: 0;
         }
     }
-}
 
-a.event:hover {
-    &.long {
-        // Long event
-        box-shadow: rem-calc(3px 8px 7px 0) rgba(23, 23, 23, 0.35);
+    > .arrow {
+        flex: 0 0 auto;
+        align-self: center;
+        padding-right: 1.25rem;
+
+        &::after {
+            display: inline-block;
+            font-family: "Font Awesome Kit";
+            font-weight: 400;
+            font-size: 1.5rem;
+            line-height: 1;
+            content: "\e002";
+            transition: 0.5s ease-out;
+        }
+    }
+
+    &:hover,
+    &:focus-visible {
         @extend %jump-hover;
-        .date {
-            background: $midnight;
-        }
+        background-color: $limestone;
+        color: $midnight;
 
-        .details {
-            .name {
-                color: $midnight;
-            }
+        > .date {
+            background-color: $midnight;
+        }
+        > .arrow::after {
+            translate: 0.3rem;
         }
     }
 }
 
 .datebox {
-    width: rem-calc(85px);
-    margin-right: rem-calc(20px);
+    display: inline-block;
+    vertical-align: top;
+    width: 5.3125rem;
+    box-sizing: border-box;
+    margin-right: 1.25rem;
     color: $off-white;
+    text-align: center;
 
     .month {
         font-weight: 800;
-        font-size: rem-calc(20px);
+        font-size: 1.25rem;
         text-transform: uppercase;
         line-height: 1;
-        text-align: center;
-        background: $midnight;
-        padding-top: 10px;
-        padding-bottom: 10px;
+        background-color: $midnight;
+        box-sizing: border-box;
+        padding: 0.625rem 0.25rem;
     }
     .day {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.5rem;
+        box-sizing: border-box;
         font-weight: 900;
-        font-size: rem-calc(36px);
+        font-size: 2.25rem;
         line-height: 1;
-        text-align: center;
-        background: $smoke;
-        padding-top: 10px;
-        padding-bottom: 10px;
+        background-color: $smoke;
+        color: $midnight;
+        padding: 0.625rem 0.25rem;
 
         &.multi {
-            font-size: rem-calc(22px);
-            padding-top: rem-calc(15px);
-            padding-bottom: rem-calc(15px);
+            font-size: 1.375rem;
         }
     }
 
     &.blue {
-        .month {
-            background: $midnight;
-        }
         .day {
-            background: $talavera;
+            background-color: $talavera;
+            color: $off-white;
         }
     }
 }
 
+// Interactive datebox (supports existing anchor wrapper)
+a.datebox,
 a .datebox {
-    // Interactive datebox
-    width: rem-calc(85px);
-    margin-right: rem-calc(20px);
     border-radius: $rounded-corners;
     @extend %jump-base;
+    text-decoration: none;
 
     .month {
-        background: $midnight;
-        border-top-left-radius: $rounded-corners;
-        border-top-right-radius: $rounded-corners;
+        background-color: $midnight;
+        border-radius: $rounded-corners $rounded-corners 0 0;
     }
     .day {
-        background: $orange-main;
-        border-bottom-left-radius: $rounded-corners;
-        border-bottom-right-radius: $rounded-corners;
+        background-color: $orange-health;
+        color: $off-white;
+        border-radius: 0 0 $rounded-corners $rounded-corners;
+        transition: inherit;
     }
 }
 
-a .datebox:hover {
+a.datebox:hover,
+a.datebox:focus-visible,
+a:hover .datebox,
+a:focus-visible .datebox {
     @extend %jump-hover;
     color: $off-white;
+}
+
+a.event.long:focus-visible,
+a.datebox:focus-visible,
+a:focus-visible .datebox {
+    outline: 2px solid $midnight;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.event.long,
+    a.event.long > .date,
+    a.event.long > .arrow::after,
+    a.datebox,
+    a .datebox,
+    a.datebox .day,
+    a .datebox .day {
+        transition: none;
+    }
+    a.event.long:hover,
+    a.event.long:focus-visible,
+    a.datebox:hover,
+    a.datebox:focus-visible,
+    a:hover .datebox,
+    a:focus-visible .datebox {
+        transform: none;
+    }
+    a.event.long:hover > .arrow::after,
+    a.event.long:focus-visible > .arrow::after {
+        translate: none;
+    }
 }

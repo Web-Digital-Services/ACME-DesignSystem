@@ -3,22 +3,35 @@
 ============================================================ */
 
 @use "variables" as *;
-@use "sass:math" as math;
-@use "sass:color" as color;
 
 table:not(.charts-css) {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    color: $off-black;
+    background-color: $white;
+
+    th,
+    td {
+        padding: 0.625rem 0.75rem;
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
     thead {
-        background-color: $smoke;
+        background-color: $midnight;
         color: $off-white;
 
         th {
-            font-size: rem-calc(20px);
-            font-weight: 900;
+            font-size: 1.25rem;
+            font-weight: 600;
         }
     }
 
     tbody tr:nth-child(even) {
-        background-color: $smoke;
+        background-color: $antiflash;
     }
 
     tfoot {
@@ -32,37 +45,119 @@ table:not(.charts-css) {
         }
 
         td {
-            border: rem-calc(1px) solid $smoke;
+            border: 1px solid $smoke;
         }
     }
 
     &.hover {
         thead tr:hover {
-            background-color: $midnight;
+            background-color: $off-black;
+        }
+
+        tbody tr:hover,
+        tbody tr:focus-within {
+            background-color: $grue;
         }
     }
 
     &.sortable {
         thead {
-            background-color: $orange-main;
+            background-color: $orange-health;
 
-            th.sort::after {
-                font-family: "Font Awesome 7 Pro";
-                font-weight: 900;
-                font-size: $font-size-default;
-                content: "\f0dc";
-                padding-left: rem-calc(15px);
-            }
+            th.sort {
+                &:hover,
+                &:focus-within {
+                    background-color: $midnight;
+                }
 
-            th.sort:hover {
-                background-color: $midnight;
-                cursor: pointer;
+                &::after {
+                    font-family: $fa-pro;
+                    font-weight: $black-font-weight;
+                    font-size: 1rem;
+                    content: "\f0dc";
+                    padding-left: 0.625rem;
+                }
             }
         }
 
-        tbody {
-            tr:nth-child(even) {
-                background-color: $brass;
+        tbody tr:nth-child(even) {
+            background-color: $golden-light;
+        }
+    }
+}
+
+// Scrolling table
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+
+    &:focus-visible {
+        outline: 2px solid $midnight;
+        outline-offset: 2px;
+    }
+
+    table:not(.charts-css) {
+        margin-bottom: 0;
+        min-width: 40rem;
+
+    }
+}
+
+.table-scroll-hint {
+    display: none;
+}
+
+@media (max-width: $small-screen) {
+    .table-scroll-hint {
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    // Keep standard and sortable tables in columns on small screens.
+    table:not(.charts-css) {
+        th,
+        td {
+            padding: 0.5rem;
+        }
+
+        &.sortable thead th.sort::after {
+            padding-left: 0.375rem;
+        }
+    }
+
+    // Stacking table
+    table.stack:not(.charts-css):not(.sortable) {
+        display: block;
+
+        thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        tbody,
+        tfoot,
+        tr,
+        td {
+            display: block;
+        }
+
+        tbody td[data-label] {
+            overflow-wrap: anywhere;
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            gap: 0.75rem;
+            align-items: start;
+            padding: 0.5rem 0.75rem;
+
+            &::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: $midnight;
             }
         }
     }

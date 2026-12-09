@@ -23341,12 +23341,16 @@
     Includes: Typography, Font Weights, Colors, Icons, Shadows, Padding & Margin, Hero & Bleed Spacing, Rounded Corners
 
 ============================================================ */
-a.event.long, a .datebox, .tags a, a.card {
+a.event.long, a.datebox,
+a .datebox, .tags a, a.card {
   transition: 0.3s ease-in-out;
   box-shadow: 3px 3px 7px 0 rgba(23, 23, 23, 0.5);
 }
 
-a.event:hover.long, a .datebox:hover, .tags li:hover, a.card:hover {
+a.event.long:hover, a.event.long:focus-visible, a.datebox:hover,
+a.datebox:focus-visible,
+a:hover .datebox,
+a:focus-visible .datebox, .tags li:hover, a.card:hover {
   transform: translateY(-0.3rem);
   box-shadow: 3px 8px 7px 0 rgba(23, 23, 23, 0.5);
 }
@@ -26446,16 +26450,31 @@ footer .campus-links ul li:last-of-type {
 /* ============================================================
     TABLES
 ============================================================ */
+table:not(.charts-css) {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  color: #171717;
+  background-color: #fff;
+}
+table:not(.charts-css) th,
+table:not(.charts-css) td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 table:not(.charts-css) thead {
-  background-color: #d5cfc8;
+  background-color: #032044;
   color: #f1f5f7;
 }
 table:not(.charts-css) thead th {
-  font-size: rem-calc(20px);
-  font-weight: 900;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 table:not(.charts-css) tbody tr:nth-child(even) {
-  background-color: #d5cfc8;
+  background-color: #edeff2;
 }
 table:not(.charts-css) tfoot {
   background-color: #032044;
@@ -26465,29 +26484,93 @@ table:not(.charts-css).unstriped tbody tr:nth-child(even) {
   background-color: #fff;
 }
 table:not(.charts-css).unstriped td {
-  border: rem-calc(1px) solid #d5cfc8;
+  border: 1px solid #d5cfc8;
 }
 table:not(.charts-css).hover thead tr:hover {
-  background-color: #032044;
+  background-color: #171717;
+}
+table:not(.charts-css).hover tbody tr:hover,
+table:not(.charts-css).hover tbody tr:focus-within {
+  background-color: #b4bdc7;
 }
 table:not(.charts-css).sortable thead {
-  background-color: #f55600;
+  background-color: #ad4200;
+}
+table:not(.charts-css).sortable thead th.sort:hover, table:not(.charts-css).sortable thead th.sort:focus-within {
+  background-color: #032044;
 }
 table:not(.charts-css).sortable thead th.sort::after {
   font-family: "Font Awesome 7 Pro";
   font-weight: 900;
-  font-size: 18px;
+  font-size: 1rem;
   content: "\f0dc";
-  padding-left: rem-calc(15px);
-}
-table:not(.charts-css).sortable thead th.sort:hover {
-  background-color: #032044;
-  cursor: pointer;
+  padding-left: 0.625rem;
 }
 table:not(.charts-css).sortable tbody tr:nth-child(even) {
-  background-color: #a06620;
+  background-color: #f3d6a7;
 }
 
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.table-scroll:focus-visible {
+  outline: 2px solid #032044;
+  outline-offset: 2px;
+}
+.table-scroll table:not(.charts-css) {
+  margin-bottom: 0;
+  min-width: 40rem;
+}
+
+.table-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .table-scroll-hint {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  table:not(.charts-css) th,
+  table:not(.charts-css) td {
+    padding: 0.5rem;
+  }
+  table:not(.charts-css).sortable thead th.sort::after {
+    padding-left: 0.375rem;
+  }
+  table.stack:not(.charts-css):not(.sortable) {
+    display: block;
+  }
+  table.stack:not(.charts-css):not(.sortable) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  table.stack:not(.charts-css):not(.sortable) tbody,
+  table.stack:not(.charts-css):not(.sortable) tfoot,
+  table.stack:not(.charts-css):not(.sortable) tr,
+  table.stack:not(.charts-css):not(.sortable) td {
+    display: block;
+  }
+  table.stack:not(.charts-css):not(.sortable) tbody td[data-label] {
+    overflow-wrap: anywhere;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.5rem 0.75rem;
+  }
+  table.stack:not(.charts-css):not(.sortable) tbody td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #032044;
+  }
+}
 /* ==============================
     CHART.CSS
 ============================== */
@@ -27185,145 +27268,196 @@ div.lines ol li .tags > li {
     DATES
 ============================================================ */
 .event {
-  max-width: rem-calc(450px);
+  width: 100%;
+  max-width: 28.125rem;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  margin: 0 0 rem-calc(15px) 0;
+  gap: 1.25rem;
+  margin: 0 0 0.9375rem 0;
 }
-.event .date {
-  max-width: rem-calc(60px);
-  margin-right: rem-calc(20px);
+.event > .date {
+  flex: 0 0 auto;
+  min-width: 3.75rem;
+  text-align: center;
 }
-.event .date .month {
+.event > .date .month {
   font-weight: 800;
-  font-size: rem-calc(22px);
+  font-size: 1.375rem;
   text-transform: uppercase;
   line-height: 1;
-  text-align: center;
 }
-.event .date .day {
+.event > .date .day {
   font-weight: 900;
-  font-size: rem-calc(40px);
+  font-size: 2.5rem;
   line-height: 1;
-  text-align: center;
+}
+.event > .date .day.multi {
+  font-size: 1.375rem;
 }
 .event .details {
-  padding-left: rem-calc(5px);
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .event .details .name {
   font-weight: 600;
+  margin-bottom: 0;
 }
 .event .details .date {
   font-weight: 300;
-  max-width: none;
 }
 
 a.event.long {
-  max-width: rem-calc(450px);
-  background: #dbb485;
+  gap: 0;
+  align-items: stretch;
+  min-height: 5.625rem;
+  background-color: #f8f4f1;
+  color: #ad4200;
   border-radius: 6px;
-  box-shadow: 3px 3px 7px 0 rgba(23, 23, 23, 0.35);
-  margin: 0 0 rem-calc(15px) 0;
-  padding-right: rem-calc(20px);
+  text-decoration: none;
 }
-a.event.long .date {
-  background: #f55600;
+a.event.long > .date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 6.25rem;
+  box-sizing: border-box;
+  padding: 0.9375rem 0.75rem;
+  background-color: #ad4200;
   color: #f1f5f7;
-  padding: rem-calc(15px) rem-calc(25px);
-  border-bottom-left-radius: 6px;
-  border-top-left-radius: 6px;
-  transition: 0.4s ease-in-out;
+  border-radius: 6px 0 0 6px;
+  transition: inherit;
 }
 a.event.long .details {
-  padding-right: rem-calc(15px);
-  flex-grow: 1;
+  align-self: center;
+  padding: 0.9375rem;
+  margin: 0;
 }
 a.event.long .details .name {
-  color: #f55600;
+  color: inherit;
   font-weight: 700;
-  margin-bottom: 0;
-  transition: 0.4s ease-in-out;
+  margin: 0;
 }
-a.event.long .arrow {
-  flex-grow: 2;
+a.event.long > .arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  padding-right: 1.25rem;
 }
-a.event.long .arrow::after {
-  position: relative;
-  display: block;
-  font-family: "Font Awesome 7 Pro";
-  font-weight: 900;
-  font-size: rem-calc(40px);
-  content: "\f105";
-  margin-right: rem-calc(12px);
-  float: right;
+a.event.long > .arrow::after {
+  display: inline-block;
+  font-family: "Font Awesome Kit";
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+  content: "\e002";
+  transition: 0.5s ease-out;
 }
-
-a.event:hover.long {
-  box-shadow: rem-calc(3px 8px 7px 0) rgba(23, 23, 23, 0.35);
-}
-a.event:hover.long .date {
-  background: #032044;
-}
-a.event:hover.long .details .name {
+a.event.long:hover, a.event.long:focus-visible {
+  background-color: #f8f4f1;
   color: #032044;
+}
+a.event.long:hover > .date, a.event.long:focus-visible > .date {
+  background-color: #032044;
+}
+a.event.long:hover > .arrow::after, a.event.long:focus-visible > .arrow::after {
+  translate: 0.3rem;
 }
 
 .datebox {
-  width: rem-calc(85px);
-  margin-right: rem-calc(20px);
+  display: inline-block;
+  vertical-align: top;
+  width: 5.3125rem;
+  box-sizing: border-box;
+  margin-right: 1.25rem;
   color: #f1f5f7;
+  text-align: center;
 }
 .datebox .month {
   font-weight: 800;
-  font-size: rem-calc(20px);
+  font-size: 1.25rem;
   text-transform: uppercase;
   line-height: 1;
-  text-align: center;
-  background: #032044;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  background-color: #032044;
+  box-sizing: border-box;
+  padding: 0.625rem 0.25rem;
 }
 .datebox .day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  box-sizing: border-box;
   font-weight: 900;
-  font-size: rem-calc(36px);
+  font-size: 2.25rem;
   line-height: 1;
-  text-align: center;
-  background: #d5cfc8;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  background-color: #d5cfc8;
+  color: #032044;
+  padding: 0.625rem 0.25rem;
 }
 .datebox .day.multi {
-  font-size: rem-calc(22px);
-  padding-top: rem-calc(15px);
-  padding-bottom: rem-calc(15px);
-}
-.datebox.blue .month {
-  background: #032044;
+  font-size: 1.375rem;
 }
 .datebox.blue .day {
-  background: #265bf7;
-}
-
-a .datebox {
-  width: rem-calc(85px);
-  margin-right: rem-calc(20px);
-  border-radius: 6px;
-}
-a .datebox .month {
-  background: #032044;
-  border-top-left-radius: 6px;
-  border-top-right-radius: 6px;
-}
-a .datebox .day {
-  background: #f55600;
-  border-bottom-left-radius: 6px;
-  border-bottom-right-radius: 6px;
-}
-
-a .datebox:hover {
+  background-color: #265bf7;
   color: #f1f5f7;
 }
 
+a.datebox,
+a .datebox {
+  border-radius: 6px;
+  text-decoration: none;
+}
+a.datebox .month,
+a .datebox .month {
+  background-color: #032044;
+  border-radius: 6px 6px 0 0;
+}
+a.datebox .day,
+a .datebox .day {
+  background-color: #ad4200;
+  color: #f1f5f7;
+  border-radius: 0 0 6px 6px;
+  transition: inherit;
+}
+
+a.datebox:hover,
+a.datebox:focus-visible,
+a:hover .datebox,
+a:focus-visible .datebox {
+  color: #f1f5f7;
+}
+
+a.event.long:focus-visible,
+a.datebox:focus-visible,
+a:focus-visible .datebox {
+  outline: 2px solid #032044;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.event.long,
+  a.event.long > .date,
+  a.event.long > .arrow::after,
+  a.datebox,
+  a .datebox,
+  a.datebox .day,
+  a .datebox .day {
+    transition: none;
+  }
+  a.event.long:hover,
+  a.event.long:focus-visible,
+  a.datebox:hover,
+  a.datebox:focus-visible,
+  a:hover .datebox,
+  a:focus-visible .datebox {
+    transform: none;
+  }
+  a.event.long:hover > .arrow::after,
+  a.event.long:focus-visible > .arrow::after {
+    translate: none;
+  }
+}
 /* ==============================
     CHART.CSS
 ============================== */
