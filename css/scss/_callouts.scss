@@ -76,6 +76,58 @@
     background-color: rgba(0, 0, 0, 0.3);
 }
 
+.callout.steps {
+    padding-bottom: 2rem;
+}
+
+.callout.steps.one {
+    background-image: url("../images/design/circle-1-sharp-light-full.svg");
+    background-repeat: no-repeat;
+    position: relative;
+    background-position: bottom 8px right 8px;
+    background-size: 50px;
+}
+
+.callout.steps.two {
+    background-image: url("../images/design/circle-2-sharp-light-full.svg");
+    background-repeat: no-repeat;
+    position: relative;
+    background-position: bottom 8px right 8px;
+    background-size: 50px;
+}
+
+.callout.steps.three {
+    background-image: url("../images/design/circle-3-sharp-light-full.svg");
+    background-repeat: no-repeat;
+    position: relative;
+    background-position: bottom 8px right 8px;
+    background-size: 50px;
+}
+
+.callout.steps.four {
+    background-image: url("../images/design/circle-4-sharp-light-full.svg");
+    background-repeat: no-repeat;
+    position: relative;
+    background-position: bottom 8px right 8px;
+    background-size: 50px;
+}
+
+.callout.steps.five {
+    background-image: url("../images/design/circle-5-sharp-light-full.svg");
+    background-repeat: no-repeat;
+    position: relative;
+    background-position: bottom 8px right 8px;
+    background-size: 50px;
+}
+
+.callout.steps.six {
+    background-image: url("../images/design/circle-6-sharp-light-full.svg");
+    background-repeat: no-repeat;
+    position: relative;
+    background-position: bottom 8px right 8px;
+    background-size: 50px;
+}
+
 a.callout {
     transition: 0.3s ease-in-out;
     box-shadow: 0.1875rem 0.1875rem 0.4375rem 0 rgba(23, 23, 23, 0.5);
