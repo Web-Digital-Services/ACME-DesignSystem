@@ -5,177 +5,111 @@
 @use "variables" as *;
 @use "sass:math" as math;
 @use "sass:color" as color;
+// TDL
+//Replace HEX with variables
+.grid-wrapper {
+	max-width: 90rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+.grid {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1rem;
+	justify-items: stretch;
+}
+.grid.cols-4-8 {
+	grid-template-columns: 1fr 2fr;
+}
+.grid.centered {
+	place-items: center;
+}
+.mb-1 {
+	margin-bottom: 1rem;
+}
 
+.form-label {
+	margin-bottom: 0.5rem;
+	font-family: "libre-franklin", sans-serif;
+	font-size: 1.125rem;
+	line-height: 1.5;
+	font-weight: 400;
+}
 label {
-    font-weight: 700;
+	display: inline-block;
 }
-
-fieldset {
-    legend {
-        font-weight: 700;
-    }
-
-    label {
-        font-weight: 500;
-    }
+.form-control {
+	display: block;
+	width: 100%;
+	padding: 0.375rem 0.75rem;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+	color: #212529;
+	background-color: #f1f2f5;
+	background-clip: padding-box;
+	border: 1px solid #b4bdc7;
+	border-radius: 0.125rem;
+	transition:
+		border-color 0.15s ease-in-out,
+		box-shadow 0.15s ease-in-out;
 }
-
-input[type="text"],
-input[type="password"],
-input[type="checkbox"],
-input[type="radio"],
-textarea,
+.form-control:focus {
+	color: #212529;
+	background-color: #fff;
+	border-color: #86b7fe;
+	outline: 0;
+	box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+.form-select {
+	display: block;
+	width: 100%;
+	padding: 0.375rem 2.25rem 0.375rem 0.75rem;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+	color: #212529;
+	background-color: #f1f2f5;
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-repeat: no-repeat;
+	background-position: right 0.75rem center;
+	background-size: 16px 12px;
+	border: 1px solid #b4bdc7;
+	border-radius: 0.125rem;
+	transition:
+		border-color 0.15s ease-in-out,
+		box-shadow 0.15s ease-in-out;
+}
+.form-select:focus {
+	border-color: #86b7fe;
+	outline: 0;
+	box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
 select {
-    border: rem-calc(1px) solid $off-black;
-    border-radius: rem-calc(5px);
-    background-color: $off-white;
-    font-size: $font-size-default;
-
-    @media (prefers-color-scheme: dark) {
-        &:focus {
-            background-color: $off-white !important;
-            color: $off-black;
-        }
-    }
+	word-wrap: normal;
 }
-
-input[type="checkbox"],
-input[type="radio"] {
-    cursor: pointer;
+.form-check-label {
+	font-family: "libre-franklin", sans-serif;
+	font-size: 1rem;
+	line-height: 1.5;
+	font-weight: 400;
 }
-
-input[type="text"]:focus-visible,
-input[type="password"]:focus-visible,
-input[type="checkbox"]:focus-visible,
-input[type="radio"]:focus-visible,
-input[type="search"]:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-    outline-color: $talavera;
-    outline-width: rem-calc(8px);
-    outline-offset: rem-calc(10px);
+.is-invalid .form-control {
+	border-color: #dc3545;
 }
-
-input[type="text"]:focus,
-input[type="password"]:focus,
-input[type="search"]:focus,
-textarea:focus,
-input[type="checkbox"]:focus,
-select:focus {
-    border: rem-calc(1px) solid $talavera;
-    background-color: rgba($talavera, 0.05);
-    transition: none;
-    box-shadow: 0 0 0 5px rgba($talavera, 0.25);
+.invalid-feedback {
+	display: none;
+	width: 100%;
+	margin-top: 0.25rem;
+	font-size: 0.875em;
+	color: #dc3545;
 }
-
-input[type="checkbox"] {
-    width: rem-calc(25px);
-    height: rem-calc(25px);
-    appearance: none;
-    margin-top: rem-calc(12px);
-    margin-bottom: rem-calc(-5px); //review
-}
-
-input[type="checkbox"]:checked {
-    background: url(../images/check-solid.svg);
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: $font-size-default;
-}
-
-input[type="checkbox"] + label {
-    margin-bottom: rem-calc(15px);
-}
-
-input[type="radio"] {
-    width: rem-calc(16px);
-    height: rem-calc(16px);
-}
-
-.is-invalid-label {
-    color: $golden;
-}
-
-.is-invalid-input:not(:focus) {
-    border-color: $golden;
-}
-
-.is-invalid-input[type="text"]:focus {
-    background-color: #f9ecea;
-    box-shadow: 0 0 0 5px rgba(174, 0, 20, 0.3);
-}
-
-legend {
-    margin-bottom: auto;
-}
-
-select {
-    background-image: url(../images/angle-down-solid.svg);
-    background-size: rem-calc(13px 16px);
-}
-
-/*label.search {
-
-    background-image: url(../../images/search-solid.svg);
-
-    textarea:focus{
-        border: rem-calc(1.5px) solid $midnight;
-        background-color: $off-white;
-        transition: none;
-    }
-}*/
-
-form.search {
-    width: 100%;
-    position: relative;
-    display: flex;
-    border: rem-calc(1px) solid $off-black;
-    border-radius: rem-calc(5px);
-    background-color: $off-white;
-    font-size: $font-size-default;
-    align-items: center;
-
-    .search-box {
-        width: 100%;
-        border-right: none;
-        padding: 5px;
-        outline: none;
-        color: $off-black;
-        border-top-left-radius: 8px;
-        border-bottom-left-radius: 8px;
-        margin: 0;
-        box-shadow: unset;
-        background-color: $off-white;
-    }
-
-    input[type="search"] {
-        border: unset;
-    }
-
-    button {
-        width: 40px;
-        height: 39px;
-        /*border: 1px solid $off-black;*/
-        background: $off-white;
-        text-align: center;
-        color: $off-black;
-        border-radius: 0 8px 8px 0;
-        cursor: pointer;
-    }
-}
-
-.alphabet {
-    ul {
-        list-style-type: none;
-        margin-left: 0;
-
-        li {
-            display: inline-block;
-            padding: 0 12px;
-
-            a {
-                font-size: 25px;
-            }
-        }
-    }
+.is-invalid .invalid-feedback,
+.is-invalid .invalid-tooltip,
+.was-validated :invalid ~ .invalid-feedback,
+.was-validated :invalid ~ .invalid-tooltip {
+	display: block;
 }

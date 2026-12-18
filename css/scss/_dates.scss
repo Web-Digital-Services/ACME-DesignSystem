@@ -205,29 +205,3 @@ a:focus-visible .datebox {
     outline: 2px solid $midnight;
     outline-offset: 3px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    a.event.long,
-    a.event.long > .date,
-    a.event.long > .arrow::after,
-    a.datebox,
-    a .datebox,
-    a.datebox .month,
-    a .datebox .month,
-    a.datebox .day,
-    a .datebox .day {
-        transition: none;
-    }
-    a.event.long:hover,
-    a.event.long:focus-visible,
-    a.datebox:hover,
-    a.datebox:focus-visible,
-    a:hover .datebox,
-    a:focus-visible .datebox {
-        transform: none;
-    }
-    a.event.long:hover > .arrow::after,
-    a.event.long:focus-visible > .arrow::after {
-        translate: none;
-    }
-}

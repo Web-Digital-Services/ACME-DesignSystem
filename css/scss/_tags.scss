@@ -6,51 +6,51 @@
 @use "sass:math" as math;
 @use "sass:color" as color;
 
-.tags {
-    //padding-bottom: rem-calc(30px);
-    margin-top: rem-calc(30px);
+ul.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 1.25rem;
+    padding: 0;
+    list-style: none;
 
-    @media screen and (max-width: 355px) {
-        margin-bottom: rem-calc(30px);
+    > li {
+        margin: 0;
+        padding: 0;
+        font-weight: 500;
+        background-color: transparent;
+        list-style: none;
     }
 
     a {
+        display: inline-block;
+        max-width: 100%;
         background-color: $concrete;
+        color: $midnight;
         padding: 0.5rem 1rem;
         border-radius: $rounded-corners;
+        font-weight: 500;
+        text-decoration: none;
+        overflow-wrap: anywhere;
         @extend %jump-base;
-    }
 
-    li {
-        background-color: transparent;
-        font-weight: $bold-font-weight;
-        list-style-position: outside;
-        list-style-type: none;
-        display: inline-block;
-        margin: 0 1.25rem 1.25rem 0;
-        transition: 0.3s ease-in-out;
-
-        &:hover {
+        &:hover,
+        &:focus-visible {
+            color: $orange-health;
             @extend %jump-hover;
         }
 
-        @media screen and (max-width: 360px) {
-            padding-bottom: rem-calc(30px);
+        &:focus-visible {
+            outline: 2px solid $midnight;
+            outline-offset: 3px;
         }
     }
-}
-
-ul ul.tags {
-    margin-left: 0;
 }
 
 div.lines ul li,
 div.lines ol li {
     .tags > li {
         border-bottom: none;
-
-        @media screen and (max-width: 355px) {
-            padding: 0;
-        }
+        padding: 0;
     }
 }

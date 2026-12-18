@@ -23342,7 +23342,7 @@
 
 ============================================================ */
 a.event.long, a.datebox,
-a .datebox, .tags a, a.card {
+a .datebox, ul.tags a, a.card {
   transition: 0.3s ease-in-out;
   box-shadow: 3px 3px 7px 0 rgba(23, 23, 23, 0.5);
 }
@@ -23350,7 +23350,7 @@ a .datebox, .tags a, a.card {
 a.event.long:hover, a.event.long:focus-visible, a.datebox:hover,
 a.datebox:focus-visible,
 a:hover .datebox,
-a:focus-visible .datebox, .tags li:hover, a.card:hover {
+a:focus-visible .datebox, ul.tags a:hover, ul.tags a:focus-visible, a.card:hover {
   transform: translateY(-0.3rem);
   box-shadow: 3px 8px 7px 0 rgba(23, 23, 23, 0.5);
 }
@@ -24440,58 +24440,6 @@ blockquote.fancy cite {
   border: 0.0625rem solid #265bf7 !important;
   color: #f1f5f7;
   background-color: rgba(0, 0, 0, 0.3);
-}
-
-.callout.steps {
-  padding-bottom: 2rem;
-}
-
-.callout.steps.one {
-  background-image: url("../images/design/circle-1-sharp-light-full.svg");
-  background-repeat: no-repeat;
-  position: relative;
-  background-position: bottom 8px right 8px;
-  background-size: 50px;
-}
-
-.callout.steps.two {
-  background-image: url("../images/design/circle-2-sharp-light-full.svg");
-  background-repeat: no-repeat;
-  position: relative;
-  background-position: bottom 8px right 8px;
-  background-size: 50px;
-}
-
-.callout.steps.three {
-  background-image: url("../images/design/circle-3-sharp-light-full.svg");
-  background-repeat: no-repeat;
-  position: relative;
-  background-position: bottom 8px right 8px;
-  background-size: 50px;
-}
-
-.callout.steps.four {
-  background-image: url("../images/design/circle-4-sharp-light-full.svg");
-  background-repeat: no-repeat;
-  position: relative;
-  background-position: bottom 8px right 8px;
-  background-size: 50px;
-}
-
-.callout.steps.five {
-  background-image: url("../images/design/circle-5-sharp-light-full.svg");
-  background-repeat: no-repeat;
-  position: relative;
-  background-position: bottom 8px right 8px;
-  background-size: 50px;
-}
-
-.callout.steps.six {
-  background-image: url("../images/design/circle-6-sharp-light-full.svg");
-  background-repeat: no-repeat;
-  position: relative;
-  background-position: bottom 8px right 8px;
-  background-size: 50px;
 }
 
 a.callout {
@@ -27269,49 +27217,54 @@ figcaption.camera::before {
 /* ============================================================
     TAGS
 ============================================================ */
-.tags {
-  margin-top: rem-calc(30px);
+ul.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
 }
-@media screen and (max-width: 355px) {
-  .tags {
-    margin-bottom: rem-calc(30px);
-  }
+ul.tags > li {
+  margin: 0;
+  padding: 0;
+  font-weight: 500;
+  background-color: transparent;
+  list-style: none;
 }
-.tags a {
+ul.tags a {
+  display: inline-block;
+  max-width: 100%;
   background-color: #ebe6e2;
+  color: #032044;
   padding: 0.5rem 1rem;
   border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
-.tags li {
-  background-color: transparent;
-  font-weight: 700;
-  list-style-position: outside;
-  list-style-type: none;
-  display: inline-block;
-  margin: 0 1.25rem 1.25rem 0;
-  transition: 0.3s ease-in-out;
+ul.tags a:hover, ul.tags a:focus-visible {
+  color: #ad4200;
 }
-@media screen and (max-width: 360px) {
-  .tags li {
-    padding-bottom: rem-calc(30px);
-  }
-}
-
-ul ul.tags {
-  margin-left: 0;
+ul.tags a:focus-visible {
+  outline: 2px solid #032044;
+  outline-offset: 3px;
 }
 
 div.lines ul li .tags > li,
 div.lines ol li .tags > li {
   border-bottom: none;
-}
-@media screen and (max-width: 355px) {
-  div.lines ul li .tags > li,
-  div.lines ol li .tags > li {
-    padding: 0;
-  }
+  padding: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  ul.tags a {
+    transition: none;
+  }
+  ul.tags a:hover, ul.tags a:focus-visible {
+    transform: none;
+  }
+}
 /* ==============================
     CHART.CSS
 ============================== */
@@ -28073,6 +28026,101 @@ a.journey:hover:before {
 .bleed.midnight a.highlight:hover, .bleed.img-fill a.highlight:hover {
   background-color: #f8f4f1;
   color: #032044;
+}
+
+/* ==============================
+    CHART.CSS
+============================== */
+/* ============================== */
+/* ============================================================
+    TIMELINE
+============================================================ */
+.grid.timeline-small {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.grid.timeline-small > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.grid.timeline-small > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(1.125rem - 1.5px);
+  left: 50%;
+  width: calc(100% + 1rem);
+  height: 3px;
+  background-color: #ad4200;
+  pointer-events: none;
+}
+.grid.timeline-small .timeline-number {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background-color: #032044;
+  color: #f1f5f7;
+  font-weight: 700;
+}
+.grid.timeline-small > li:first-child .timeline-number,
+.grid.timeline-small > li:last-child .timeline-number {
+  border-radius: 6px;
+}
+.grid.timeline-small .timeline-card {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  padding: 1rem;
+  border-top: 3px solid #ad4200;
+  background-color: #ebe6e2;
+  color: #032044;
+  overflow-wrap: anywhere;
+}
+.grid.timeline-small .timeline-label {
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.grid.timeline-small .timeline-year {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.grid.timeline-small a {
+  color: #ad4200;
+}
+.grid.timeline-small a:hover, .grid.timeline-small a:focus-visible {
+  color: #032044;
+}
+.grid.timeline-small a:focus-visible {
+  outline: 2px solid #032044;
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .grid.timeline-small {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+  .grid.timeline-small > li::before,
+  .grid.timeline-small .timeline-number {
+    display: none;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */
